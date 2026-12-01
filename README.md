@@ -1,5 +1,7 @@
 <!--suppress LanguageDetectionInspection -->
 # PUBG Time-To-Kill Damage Calculator ｜ PUBG武器伤害计算器
+[English](README_EN.md) | [中文](README_CN.md)
+
 Original creator: "HuskyBleh" from https://space.bilibili.com/453575851
 
 All code here was created by myself. If you wish to use this program, please mention me somewhere, thank you :)
