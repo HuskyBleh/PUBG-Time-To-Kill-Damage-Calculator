@@ -4,6 +4,8 @@
 
 Original creator: "HuskyBleh" from https://space.bilibili.com/453575851
 
+To use this program, if you are on macOS, download the "PCD.zip" file from releases, then simply double click to open a new terminal window with the app. You would likely need to go to System Settings, then allow the application under Privacy & Security. If you are not on macOS, download the source code and open it in any IDE that supports Java. Then, simply run main.java in the terminal.
+
 All code here was created by myself. If you wish to use this program, please mention me somewhere, thank you :)
 
 It should be noted that this calculator ONLY works for the game PUBG v44.1 found on Steam. All mobile versions are completely different, so DO NOT use this calculator for those games. If you were to download and modify this program, please keep in mind that all weapon multipliers are one to one accurate with PUBG, and if changed, will not represent what actually happens in-game. Therefore, please be cautious when making any claims about weapon damage if you decide to modify this program.
