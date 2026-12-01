@@ -1,28 +1,57 @@
 import java.util.Scanner;
 import java.util.stream.IntStream;
 
+import java.util.Locale;
+import java.util.ResourceBundle;
+
 public class Main
 {
     // global scanner
     final private static Scanner INPUT = new Scanner(System.in);
 
-    // base multipliers
+    // base armor multipliers
     final private static double LV2_MULTIPLIER = 0.6; // 40% damage reduction
     final private static double LV3_MULTIPLIER = 0.45; // 55% damage reduction
 
-    // number simulation targets --> higher = better accuracy
+    // number of simulations --> higher = better accuracy
     final private static int TARGET_COUNT = 1_000_000;
 
+    /**
+     * Provides the user basic information and calls other methods to start calculations.
+     *
+     * @param args terminal text inputs from the user.
+     */
     public static void main(String[] args)
     {
-        // information for new users
+        // Language selection
+        System.out.println("Please select a language (请选择语言):");
+        System.out.println("1. English\n" +
+                           "2. 简体中文");
+
+        while (!INPUT.hasNextInt())
+        {
+            System.out.println("\nPlease select a language (请选择语言):");
+            System.out.println("1. English\n" +
+                               "2. 简体中文");
+            INPUT.next();
+        }
+        int choice = INPUT.nextInt();
+
+        Locale locale;
+        if (choice == 1)
+        {
+            locale = Locale.ENGLISH;
+        } else if (choice == 2)
+        {
+            locale = Locale.SIMPLIFIED_CHINESE;
+        } else locale = Locale.ENGLISH;
+
+        ResourceBundle messages = ResourceBundle.getBundle("messages", locale);
+
+        // Information for new users
         System.out.println();
-        System.out.println("The following are weapon type abbreviations:");
-        System.out.println("AR  -- Assault Rifle");
-        System.out.println("DMR -- Designated Marksman Rifle");
-        System.out.println("SMG -- Sub Machine Gun");
-        System.out.println("LMG -- Light Machine Gun");
-        System.out.println("P   -- Pistol");
+        System.out.println(messages.getString("greetings"));
+        System.out.println(messages.getString("newUserInformation"));
 
         boolean repeat = true;
         while (repeat)
@@ -54,12 +83,17 @@ public class Main
         INPUT.close();
     }
 
+    /**
+     * Repeatedly aks the user for weapon stat inputs through the console.
+     *
+     * @return a new Weapon object with Damage, Fire-rate, and Type from the user.
+     */
     public static Weapon askInput()
     {
         System.out.println(); // skip a line
         System.out.println("Please enter the following values");
 
-        System.out.print("Base damage             : ");
+        System.out.print("Base damage : ");
         while (!INPUT.hasNextInt())
         {
             System.out.println("Please enter a valid number...");
