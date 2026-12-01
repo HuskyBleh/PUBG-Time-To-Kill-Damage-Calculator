@@ -1,12 +1,22 @@
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * A class that represents a specific Weapon, storing its base stats as private variables.
+ */
 public class Weapon
 {
-    // base stats
+    // Weapon base stats
     final private int damage;
     final private double fireRate;
     final private WeaponType weaponType;
 
+    /**
+     * Constructor for a new weapon object.
+     *
+     * @param damage Single shot base damage.
+     * @param fireRate Time between shots, in seconds.
+     * @param weaponType Weapon type, which influences damage multipliers.
+     */
     public Weapon (int damage, double fireRate, WeaponType weaponType)
     {
         this.damage = damage;
@@ -14,23 +24,29 @@ public class Weapon
         this.weaponType = weaponType;
     }
 
-    // randomized single-shot damage calculation
-    public double shoot (double lvHelmet, double lvVest)
+    /**
+     * Randomly calculates the damage from a single shot based on a percentage chart.
+     *
+     * @param helmetMultiplier Helmet damage multiplier based on level.
+     * @param vestMultiplier Vest damage multiplier based on level.
+     * @return The amount of HP dealt by one randomized shot.
+     */
+    public double shoot (double helmetMultiplier, double vestMultiplier)
     {
-        // percentages are selected as an estimation using limited in-game data I could gather
-        // this may not be 100% accurate for all player skill levels, but it's my best guess
+        // Percentages are selected as an estimation using limited in-game data I could gather.
+        // This may not be 100% accurate for all player skill levels, but it's my best guess.
 
         double num = ThreadLocalRandom.current().nextDouble() * 100;
         if (num < 12.5) // headshot 12.5% chance
-            return damage * weaponType.getHeadMultiplier() * lvHelmet;
+            return damage * weaponType.getHeadMultiplier() * helmetMultiplier;
         else if (num < 15.0) // neck 2.5% chance
-            return damage * weaponType.getHeadMultiplier() * lvHelmet * 0.75; // neck deals 75% damage
+            return damage * weaponType.getHeadMultiplier() * helmetMultiplier * 0.75; // neck deals 75% damage
         else if (num < 40.0) // body/shoulder deal same damage, combined 25% chance
-            return damage * weaponType.getBodyMultiplier() * lvVest;
+            return damage * weaponType.getBodyMultiplier() * vestMultiplier;
         else if (num < 52.5) // upper chest 12.5% chance
-            return damage * weaponType.getBodyMultiplier() * lvVest * 1.10; // upper chest deals 110% damage
+            return damage * weaponType.getBodyMultiplier() * vestMultiplier * 1.10; // upper chest deals 110% damage
         else if (num < 65) // stomach 12.5% chance
-            return damage * weaponType.getBodyMultiplier() * lvVest * 0.95; // stomach deals 95% damage
+            return damage * weaponType.getBodyMultiplier() * vestMultiplier * 0.95; // stomach deals 95% damage
         else if (num < 85) // bicep or thigh 20% chance
             return damage * weaponType.getLimbMultiplier() * 0.60;
         else if (num < 95) // forearm or leg 10% chance
@@ -40,7 +56,6 @@ public class Weapon
         throw new IllegalStateException("Error: Random value out of range...");
     }
 
-    // simple getter methods
     public int getDamage() { return this.damage; }
 
     public double getFireRate() { return fireRate; }

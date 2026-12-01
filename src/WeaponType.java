@@ -1,3 +1,6 @@
+/**
+ * Stores a list of weapon types.
+ */
 public enum WeaponType
 {
     // List of weapon types
