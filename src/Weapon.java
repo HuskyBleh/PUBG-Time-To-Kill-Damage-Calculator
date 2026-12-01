@@ -7,20 +7,29 @@ public class Weapon
 {
     // Weapon base stats
     final private int damage;
-    final private double fireRate;
+    final private double timeBetweenShots;
     final private WeaponType weaponType;
 
     /**
      * Constructor for a new weapon object.
      *
      * @param damage Single shot base damage.
-     * @param fireRate Time between shots, in seconds.
+     * @param timeBetweenShots Time between shots, in seconds.
      * @param weaponType Weapon type, which influences damage multipliers.
      */
-    public Weapon (int damage, double fireRate, WeaponType weaponType)
+    public Weapon (int damage, double timeBetweenShots, WeaponType weaponType)
     {
+        if (damage <= 0)
+            throw new IllegalArgumentException("Base damage must be positive.");
+
+        if (!Double.isFinite(timeBetweenShots) || timeBetweenShots <= 0)
+            throw new IllegalArgumentException("Time between shots must be positive and finite.");
+
+        if (weaponType == null)
+            throw new IllegalArgumentException("Weapon type cannot be null.");
+
         this.damage = damage;
-        this.fireRate = fireRate;
+        this.timeBetweenShots = timeBetweenShots;
         this.weaponType = weaponType;
     }
 
@@ -58,7 +67,7 @@ public class Weapon
 
     public int getDamage() { return this.damage; }
 
-    public double getFireRate() { return fireRate; }
+    public double getTimeBetweenShots() { return timeBetweenShots; }
 
     public WeaponType getWeaponType()  { return weaponType; }
 

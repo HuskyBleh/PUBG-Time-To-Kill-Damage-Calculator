@@ -7,14 +7,14 @@ import java.util.ResourceBundle;
 public class Main
 {
     // global scanner
-    final private static Scanner INPUT = new Scanner(System.in);
+    private static final Scanner INPUT = new Scanner(System.in);
 
     // base armor multipliers
-    final private static double LV2_MULTIPLIER = 0.6; // 40% damage reduction
-    final private static double LV3_MULTIPLIER = 0.45; // 55% damage reduction
+    private static final double LV2_MULTIPLIER = 0.6; // 40% damage reduction
+    private static final double LV3_MULTIPLIER = 0.45; // 55% damage reduction
 
-    // number of simulations --> higher = better accuracy
-    final private static int TARGET_COUNT = 1_000_000;
+    // number of simulations --> higher = better accuracy, with diminishing returns
+    private static final int TARGET_COUNT = 1_000_000;
 
     private static ResourceBundle messages;
 
@@ -62,7 +62,7 @@ public class Main
             Weapon gun = askInput();
 
             // Set up calculations
-            double AVG_TTK =
+            double avgTTK =
             (
                 calculate(gun, 100, LV2_MULTIPLIER, LV2_MULTIPLIER, TARGET_COUNT) + // lv2Helmet_lv2Vest_100
                 calculate(gun, 100, LV2_MULTIPLIER, LV3_MULTIPLIER, TARGET_COUNT) + // lv2Helmet_lv3Vest_100
@@ -74,10 +74,13 @@ public class Main
                 calculate(gun, 75, LV3_MULTIPLIER, LV3_MULTIPLIER, TARGET_COUNT) // lv3Helmet_lv3Vest_75
             ) / 8; // there are 8 variations
 
-            System.out.print(messages.getString("AVG"));
-            System.out.printf("%.3f\n", AVG_TTK); // only leave 3 decimals places
-            System.out.print(messages.getString("DMG"));
-            System.out.printf("%d\n", Math.round(1/AVG_TTK*100));
+            System.out.print(messages.getString("average_ttk"));
+            System.out.printf("%.3f\n", avgTTK); // only leave 3 decimals places
+
+            // Damage Score is an arbitrary value used to more clearly compare weapon damage in a chart
+            // Charts of TTK and Damage Score would have the exact same rankings
+            System.out.print(messages.getString("damage_score"));
+            System.out.printf("%d\n", Math.round(1/avgTTK*100));
 
             System.out.println(messages.getString("continue_or_exit"));
             repeat = !INPUT.nextLine().equalsIgnoreCase("Exit");
@@ -96,21 +99,36 @@ public class Main
         System.out.println(messages.getString("enter_values"));
 
         System.out.print(messages.getString("base_damage"));
-        while (!INPUT.hasNextInt())
+        int damage = 1;
+        while (true)
         {
+            if (INPUT.hasNextInt())
+            {
+                damage = INPUT.nextInt();
+                if (damage > 0)
+                {
+                    break; // exit the while loop after a valid damage has been recorded
+                }
+            } else INPUT.next();
             System.out.println(messages.getString("enter_valid_number"));
-            INPUT.next();
         }
-        int damage = INPUT.nextInt();
         INPUT.nextLine(); // consume the new line
 
-        System.out.print(messages.getString("fire_rate"));
-        while (!INPUT.hasNextDouble())
+        System.out.print(messages.getString("time_between_shots"));
+
+        double timeBetweenShots = 1.0;
+        while (true)
         {
+            if (INPUT.hasNextDouble())
+            {
+                timeBetweenShots = INPUT.nextDouble();
+                if (timeBetweenShots > 0)
+                {
+                    break;
+                }
+            } else INPUT.next();
             System.out.println(messages.getString("enter_valid_number"));
-            INPUT.next();
         }
-        double fireRate = INPUT.nextDouble();
         INPUT.nextLine();
 
         WeaponType weaponType;
@@ -129,7 +147,7 @@ public class Main
             }
         }
 
-        return new Weapon(damage, fireRate, weaponType);
+        return new Weapon(damage, timeBetweenShots, weaponType);
     }
 
     /**
@@ -155,7 +173,7 @@ public class Main
                 remainingHealth -= gun.shoot(helmet, vest);
                 shots++;
             }
-            return (gun.getFireRate() * (shots - 1)); // add a time to kill
+            return (gun.getTimeBetweenShots() * (shots - 1)); // add a time to kill
         }).sum(); // .sum() means add the return value to the variable
 
         return (totalTTK / targets);
